@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用指南 · GTA V 存档工坊</title>
+<meta name="description" content="从 PS5 取存档、导入、改钱、校验、重新加密到回传的完整步骤，以及常见错误排查。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="logo">SW</span>
+      <span><b>GTA V SAVE WORKSHOP</b><small>PS5 剧情存档工坊</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="guide.html">使用指南</a>
+      <a href="faq.html">常见问题</a>
+      <a href="changelog.html">更新</a>
+    </nav>
+    <a class="btn primary small" href="download.html">下载</a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <div class="kicker">使用指南</div>
+      <h1>从 PS5 取档到改完回传</h1>
+      <p>第一次请按“只改一项”的方式走完，确认游戏能读档，再扩大范围。全程保留原始存档。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container prose">
+      <h2>0. 准备</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:190px">需要</th><th>说明</th></tr>
+          <tr><td>PS5 + GTA V</td><td>剧情模式；PS5 与电脑接同一个路由器</td></tr>
+          <tr><td>Windows 10 / 11</td><td>Python 3.10+；本程序零第三方依赖</td></tr>
+          <tr><td>GarlicTransfer</td><td>负责连接主机、下载 / 上传存档（<a href="https://github.com/earthonion/GarlicTransfer/releases" rel="noopener">下载</a>）</td></tr>
+          <tr><td>GarlicSaves 账号</td><td>负责 PS5 容器解密 / 重新加密（<a href="https://garlicsaves.com/register" rel="noopener">免费注册</a>）</td></tr>
+          <tr><td>备份</td><td>PS Plus 云备份或 U 盘，先备一份</td></tr>
+          <tr><td>PSN 账号 ID</td><td>16 位十六进制；GarlicTransfer 要十进制写法，见第 2 步</td></tr>
+        </table>
+      </div>
+      <div class="note">
+        <b>先关自动同步：</b>PS5 → 设定 → 已保存的数据和游戏/应用程序设定 → 已保存的数据(PS5) → 自动同步已保存的数据 → 关闭 GTA V。
+        否则回传后云端旧档可能覆盖回来。
+      </div>
+
+      <h2>1. 网络（一次性）</h2>
+      <ol>
+        <li>PS5 与电脑同一网段，不要访客 Wi-Fi；关闭路由器的 AP 隔离。</li>
+        <li>Windows 网络设为“专用”。</li>
+        <li>管理员 PowerShell 放行端口（只对本地子网）：</li>
+      </ol>
+      <pre class="checksum">New-NetFirewallRule -DisplayName 'GTA V Save Workshop PS5 TCP' -Direction Inbound -Action Allow -Profile Private -Protocol TCP -LocalPort 1004-1005 -RemoteAddress LocalSubnet
+New-NetFirewallRule -DisplayName 'GTA V Save Workshop PS5 UDP' -Direction Inbound -Action Allow -Profile Private -Protocol UDP -LocalPort 1006 -RemoteAddress LocalSubnet</pre>
+      <ol start="4">
+        <li>关闭 VPN / 代理（含 TUN、系统代理）；网卡勾选 IPv6。</li>
+        <li>查 PS5 IP：设定 → 网络 → 连接状态 → 查看连接状态。</li>
+      </ol>
+
+      <h2 id="account">2. 查 PSN 账号 ID</h2>
+      <p>账号 ID 不是 PSN 在线 ID（用户名），是索尼分配的一串数字。两种查法：</p>
+      <ul>
+        <li>在线查询：<a href="https://psn.flipscreen.games/" rel="noopener">psn.flipscreen.games</a> 或 <a href="https://www.psntools.com/psn/checker/" rel="noopener">psntools checker</a>，输入在线 ID。需要把 PSN 隐私设为“任何人”能找到你。</li>
+        <li>官方登录路线：<a href="https://github.com/metalito/psn-account-id" rel="noopener">metalito/psn-account-id</a>。</li>
+      </ul>
+      <p>换算成 GarlicTransfer 要的十进制：</p>
+      <pre class="checksum">[Convert]::ToUInt64('0123456789abcdef', 16)    # 十六进制 → 十进制
+'{0:x16}' -f [uint64]2297983479395792578        # 十进制 → 16 位十六进制</pre>
+      <p class="muted small">如果你有 PS4 存档放在 U 盘，<code>PS4/SAVEDATA/</code> 下那个十六进制文件夹名就是账号 ID。</p>
+
+      <h2 id="ps5">3. 从 PS5 取存档</h2>
+      <ol>
+        <li>打开 GarlicTransfer → <b>Discover consoles</b> → 选中 PS5。</li>
+        <li>输入<b>十进制 PSN 账号 ID</b>（或点 Pair this PS5 once，实验性）。</li>
+        <li>点 <b>Browse console saves</b>（PS5 停在主画面即可）。</li>
+        <li>展开 GTA V → 选中剧情存档 → <b>Download selected</b>。</li>
+        <li>提示时<b>按住 PS5 电源键约 1 秒后松开</b>（“嘀”一声；按久了会关机）。</li>
+        <li>文件在 <code>dt_downloads/&lt;主机&gt;/Saves/&lt;用户&gt;/&lt;PPSA...&gt;/</code>，里面是加密容器。</li>
+      </ol>
+      <p class="muted small">PS5 没有“把单个 PS5 存档复制到 U 盘”的普通入口，U 盘只做整机备份；所以取档走数据传输。</p>
+
+      <h2>4. 导入并解密</h2>
+      <ol>
+        <li>启动程序：<code>python -m gtasavegarage</code>，浏览器打开 <code>http://127.0.0.1:7283/</code>。</li>
+        <li>右上角登录 GarlicSaves（设备码授权）。</li>
+        <li>第 1 步 → 卡片 A → “选择整个容器目录” → 选第 3 步那个 <code>PPSA...</code> 文件夹 → <b>导入并解密</b>。</li>
+        <li>成功后左侧出现存档槽（<code>SGTA50000</code> 等）与三名角色金额。</li>
+      </ol>
+
+      <h2>5. 第一次只改一项</h2>
+      <ol>
+        <li>选存档槽，先核对金额与游戏里一致。</li>
+        <li>金钱 → 只填 Franklin → 写入这个存档。</li>
+        <li>概览 → 校验这个存档，应显示“校验通过”。</li>
+        <li>存档与备份 → 新建备份。</li>
+      </ol>
+      <div class="note warn">第一次不要勾“同时写入所有存档槽”，也不要动高级页。</div>
+
+      <h2>6. 校验并重新加密</h2>
+      <ol>
+        <li>第 3 步 → <b>校验全部存档</b>，必须全部通过。</li>
+        <li>卡片 2b → 填 16 位十六进制账号 ID → <b>重新加密</b> → 下载 <code>.bin</code>。</li>
+      </ol>
+
+      <h2>7. 回传</h2>
+      <ol>
+        <li>PS5 删除 GTA V 存档：设定 → 已保存的数据和游戏/应用程序设定 → 已保存的数据(PS5) → 从主机存储上传或删除 → 删除 → GTA V。</li>
+        <li>GarlicTransfer：把新容器按原名放回库，或用 <b>Import</b> 替换；选择用户与存档 → <b>Upload selected saves</b>。</li>
+        <li>PS5：设定 → 系统 → 系统软件 → 数据传输 → 选 GarlicTransfer → 开始传输；问传输内容选“用户数据”。</li>
+        <li><b>不要按 PS5 电源键</b>。</li>
+      </ol>
+
+      <h2>8. 验证与回滚</h2>
+      <ul>
+        <li>进游戏读档，看金额是否生效；成功后正常存一次档。</li>
+        <li>失败：删除主机存档 → 导出未修改原版 → 重传 → 恢复后再缩小改动范围。</li>
+      </ul>
+
+      <h2 id="troubleshooting">常见错误排查</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:260px">现象</th><th>原因 / 处理</th></tr>
+          <tr><td><code>NW-102248-7</code> / <code>NW-102264-5</code> / <code>NW-102265-6</code></td><td>本机防火墙、VPN / 代理、访客网络、IPv6 未开启。按第 1 步逐项检查。</td></tr>
+          <tr><td>卡在“PS5 已连接”后不动</td><td>数据通道没到 TCP 1005；同上，或安全软件拦截。</td></tr>
+          <tr><td>PS5 提示“没有可传输的内容”</td><td>主机上还有该游戏存档；或自动同步把旧档放回来了。</td></tr>
+          <tr><td>输入账号 ID 后报 <code>0x11</code></td><td>这个 ID 不属于当前 PSN 用户；重新配对或换正确的 ID。</td></tr>
+          <tr><td>解密作业报错</td><td>把整个容器目录一起导入（不要只选一个文件）；或等一分钟重试。</td></tr>
+          <tr><td>读档失败</td><td>改坏了；用“导出未修改原版”回滚，不要继续加改动。</td></tr>
+        </table>
+      </div>
+
+      <h2>还要注意</h2>
+      <ul>
+        <li>只支持剧情模式；GTA Online 数据在服务器端。</li>
+        <li>测试期间关闭 GTA V 的 PS Plus 自动同步。</li>
+        <li>游戏更新后第一次改档，先只改一项并备份。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="band">
+        <div>
+          <h2>遇到问题？</h2>
+          <p>先看常见问题；仍有问题就把程序提示或 GarlicTransfer 日志发出来。</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="faq.html">常见问题</a>
+          <a class="btn ghost" href="download.html">下载</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:14px">
+          <span class="logo">SW</span>
+          <span><b>GTA V SAVE WORKSHOP</b><small>PS5 剧情存档工坊</small></span>
+        </a>
+        <p class="muted small" style="max-width:320px">本机运行的 GTA V（PS5）剧情存档编辑器。免费、无需越狱、不碰线上模式。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="features.html">功能</a>
+        <a href="download.html">下载</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="guide.html">使用指南</a>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="guide.html#troubleshooting">错误排查</a>
+        <a href="guide.html#ps5">PS5 取档</a>
+      </div>
+      <div>
+        <h4>相关</h4>
+        <a href="https://github.com/earthonion/GarlicTransfer" rel="noopener">GarlicTransfer</a>
+        <a href="https://garlicsaves.com" rel="noopener">GarlicSaves</a>
+        <a href="https://savegarage.dev/zh-cn" rel="noopener">Save Garage（GTA VI）</a>
+      </div>
+    </div>
+    <div class="legal">
+      © <span id="year">2026</span> GTA V 存档工坊。本工具为粉丝制作，与 Rockstar Games、Take-Two Interactive、Sony Interactive Entertainment 无关，未获其认可。
+      GTA V 相关商标与美术版权归其各自所有者。仅用于个人剧情存档的离线修改，风险自负。
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

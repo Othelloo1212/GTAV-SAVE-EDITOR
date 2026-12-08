@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载 · GTA V 存档工坊</title>
+<meta name="description" content="下载 GTA V 存档工坊 v1.0.0，Windows 10/11，免费。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="logo">SW</span>
+      <span><b>GTA V SAVE WORKSHOP</b><small>PS5 剧情存档工坊</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="guide.html">使用指南</a>
+      <a href="faq.html">常见问题</a>
+      <a href="changelog.html">更新</a>
+    </nav>
+    <a class="btn primary small" href="download.html">下载</a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <div class="kicker">下载</div>
+      <h1>GTA V 存档工坊 v1.0.0</h1>
+      <p>免费。Windows 10 / 11，Python 3.10+，与 PS5 同一局域网。下载后请核对 SHA-256。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="dl-grid">
+        <div class="dl-card">
+          <h3>Windows 版</h3>
+          <div class="ver">v1.0.0 · 2026-12-09 · 需要 Python 3.10+</div>
+          <p class="muted small">
+            当前提供两种方式：下载打包好的压缩包，或从源码运行。
+            解压后双击 <code>Start.bat</code>（首次会自动打开浏览器），或按下面“从源码运行”的命令启动。
+          </p>
+          <div class="row">
+            <a class="btn primary" href="downloads/GTAV-Save-Workshop-1.0.0.zip" data-download>下载 v1.0.0（zip）</a>
+            <a class="btn ghost" href="changelog.html">更新说明</a>
+          </div>
+          <p class="hint muted small" style="margin-top:12px">
+            下载后请核对下方 SHA-256；只从本页或官方发布页下载。
+          </p>
+
+          <h3 style="margin-top:28px">从源码运行</h3>
+          <pre class="checksum">cd gta5-ps5-save-kit
+python -m gtasavegarage</pre>
+          <p class="muted small" style="margin-top:10px">浏览器自动打开 <code>http://127.0.0.1:7283/</code>；数据默认在 <code>%LOCALAPPDATA%\GTASaveGarage</code>。</p>
+        </div>
+
+        <div class="dl-card">
+          <h3>系统要求</h3>
+          <table style="min-width:0">
+            <tr><td class="muted">系统</td><td>Windows 10 / 11（64 位）</td></tr>
+            <tr><td class="muted">运行环境</td><td>Python 3.10+（程序零第三方依赖）</td></tr>
+            <tr><td class="muted">网络</td><td>与 PS5 同一路由器；TCP 1004-1005 / UDP 1006</td></tr>
+            <tr><td class="muted">账号</td><td>GarlicSaves（免费）</td></tr>
+            <tr><td class="muted">配套</td><td>GarlicTransfer（取档 / 回传）</td></tr>
+            <tr><td class="muted">游戏</td><td>GTA V（PS5）剧情模式，测试标题 PPSA03420</td></tr>
+          </table>
+
+          <h3 style="margin-top:24px">校验和</h3>
+          <p class="muted small">下载后核对 SHA-256：</p>
+          <div class="checksum" id="sha">20a3c2cdd1ff4a0274bbdb3c4a0633e26af421ff0fe5c6e582e75618bbf99528</div>
+          <div class="row">
+            <button class="btn small ghost" data-copy="20a3c2cdd1ff4a0274bbdb3c4a0633e26af421ff0fe5c6e582e75618bbf99528">复制</button>
+          </div>
+          <pre class="checksum" style="margin-top:12px">Get-FileHash .\GTAV-Save-Garage-1.0.0.zip -Algorithm SHA256</pre>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:24px">
+        <b>下载说明：</b>本站提供的压缩包即完整程序（含源码与说明），解压后用 <code>python -m gtasavegarage</code> 启动。
+        若从其他渠道获取，请先核对上面的 SHA-256。
+      </div>
+
+      <h2 style="margin-top:44px">安装与第一次运行</h2>
+      <ol class="prose" style="padding-left:22px;color:#c3ccdf">
+        <li>解压到任意目录（不要在压缩包里直接运行）。</li>
+        <li>确认已安装 Python 3.10+：命令行执行 <code>python --version</code>。</li>
+        <li>双击 <code>Start.bat</code>，或命令行执行 <code>python -m gtasavegarage</code>。</li>
+        <li>浏览器打开后，右上角登录 GarlicSaves。</li>
+        <li>按 <a href="guide.html">使用指南</a> 导入第一份存档。</li>
+      </ol>
+
+      <div class="note warn" style="margin-top:22px">
+        <b>安全提醒：</b>只从本页或官方发布页下载。网上转发的“免安装版”“一键改钱工具”可能被篡改；任何要求关闭杀毒软件或输入 PSN 密码的程序都不要用。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="band">
+        <div>
+          <h2>下载完先看指南</h2>
+          <p>第一次按“只改一项”验证，确认能读档再扩大范围。</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="guide.html">打开使用指南</a>
+          <a class="btn ghost" href="faq.html">常见问题</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:14px">
+          <span class="logo">SW</span>
+          <span><b>GTA V SAVE WORKSHOP</b><small>PS5 剧情存档工坊</small></span>
+        </a>
+        <p class="muted small" style="max-width:320px">本机运行的 GTA V（PS5）剧情存档编辑器。免费、无需越狱、不碰线上模式。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="features.html">功能</a>
+        <a href="download.html">下载</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="guide.html">使用指南</a>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="guide.html#troubleshooting">错误排查</a>
+        <a href="guide.html#ps5">PS5 取档</a>
+      </div>
+      <div>
+        <h4>相关</h4>
+        <a href="https://github.com/earthonion/GarlicTransfer" rel="noopener">GarlicTransfer</a>
+        <a href="https://garlicsaves.com" rel="noopener">GarlicSaves</a>
+        <a href="https://savegarage.dev/zh-cn" rel="noopener">Save Garage（GTA VI）</a>
+      </div>
+    </div>
+    <div class="legal">
+      © <span id="year">2026</span> GTA V 存档工坊。本工具为粉丝制作，与 Rockstar Games、Take-Two Interactive、Sony Interactive Entertainment 无关，未获其认可。
+      GTA V 相关商标与美术版权归其各自所有者。仅用于个人剧情存档的离线修改，风险自负。
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA V 存档工坊 · PS5 剧情存档修改器（无需越狱）</title>
+<meta name="description" content="GTA V 存档工坊：在 Windows 上本地修改 GTA V（PS5）剧情存档。导入、改金钱、校验、重新加密回传，主机无需越狱。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="logo">SW</span>
+      <span><b>GTA V SAVE WORKSHOP</b><small>PS5 剧情存档工坊</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="guide.html">使用指南</a>
+      <a href="faq.html">常见问题</a>
+      <a href="changelog.html">更新</a>
+    </nav>
+    <a class="btn primary small" href="download.html">下载</a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="eyebrow"><i></i>PS5 · 剧情模式 · 主机无需越狱</span>
+        <h1>在电脑上改 GTA V 的<br><span>PS5 剧情存档</span></h1>
+        <p class="lead">
+          本机运行的存档编辑器：把 PS5 存档导入、改金钱或按偏移打补丁、校验通过后重新加密，再用数据传输送回主机。
+          不装任何东西到 PS5，不碰线上模式。
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="download.html">下载 Windows 版</a>
+          <a class="btn ghost" href="guide.html">查看使用指南</a>
+        </div>
+        <div class="meta">
+          <span>版本 <b>v1.0.0</b></span>
+          <span>Windows 10 / 11</span>
+          <span>需要 <b>GarlicSaves</b> 账号</span>
+          <span>免费</span>
+        </div>
+      </div>
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>127.0.0.1:7283 — 金钱</span></div>
+        <img src="assets/img/app-money.png" alt="GTA V 存档工坊界面：金钱标签页">
+      </div>
+    </div>
+  </section>
+
+  <!-- stats -->
+  <section style="padding:0 0 64px;">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><b>0</b><span>主机端安装量（无需越狱）</span></div>
+        <div class="stat"><b>3 步</b><span>导入 → 编辑 → 导出</span></div>
+        <div class="stat"><b>本机</b><span>编辑、备份、校验都在本地完成</span></div>
+        <div class="stat"><b>PS5</b><span>适配 PPSA03420（GTA V）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- what -->
+  <section class="alt" id="what">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">它是什么</div>
+        <h2>一个跑在浏览器里的本地存档编辑器</h2>
+        <p>
+          启动后只监听 <code>127.0.0.1</code>，存档、备份、修改全部留在你的电脑上。只有“解密 / 重新加密 PS5 容器”这一步会用到 GarlicSaves 的真机服务。
+        </p>
+      </div>
+
+      <div class="grid c2">
+        <div class="card">
+          <h3>和 Save Garage 一样的工作流</h3>
+          <p>
+            三步式界面：导入（PS5 容器 / 解密目录 / 本机工作区）→ 编辑（金钱、高级补丁、备份）→ 校验并导出（解密树或重新加密的 PS5 容器）。
+            每个存档槽独立，改坏了可一键恢复原版。
+          </p>
+        </div>
+        <div class="card hl">
+          <h3>先说清楚不能做什么</h3>
+          <p>
+            当前版本只做<b>剧情模式金钱</b>和<b>按偏移补丁</b>。弹药、武器、车库、衣柜、统计、完成度、传送还没有做成表单——
+            那些字段需要在真实存档上逐块逆向，硬写偏移只会把存档改坏。
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <tr><th style="width:190px">项目</th><th>说明</th></tr>
+          <tr><td>价格</td><td>免费</td></tr>
+          <tr><td>适用于</td><td>PS5 / PS5 Pro 上的 GTA V 剧情模式（测试标题 ID：PPSA03420）</td></tr>
+          <tr><td>主机要求</td><td>不需要越狱，主机上不安装任何东西；用系统自带“数据传输”收发存档</td></tr>
+          <tr><td>电脑要求</td><td>Windows 10 / 11，Python 3.10+（程序零第三方依赖），与 PS5 同一局域网</td></tr>
+          <tr><td>还需要</td><td>GarlicSaves 账号（用于 PS5 容器的解密 / 重新加密）与 GarlicTransfer（负责传输）</td></tr>
+          <tr><td>能改</td><td>三名角色现金、任意字节补丁、多槽管理、备份 / 恢复 / 校验</td></tr>
+          <tr><td>不能用于</td><td>GTA Online（数据在服务器）、奖杯解锁、跨平台转移</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- steps -->
+  <section id="how">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">怎么用</div>
+        <h2>三步，从 PS5 存档到改完回传</h2>
+        <p>第一次建议只改一项（比如 Franklin 的现金），确认游戏能读档后再扩大范围。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>导入</h3>
+          <p>
+            GarlicTransfer 从 PS5 取下加密容器，软件读取整个容器目录并交给 GarlicSaves 解密；也可以直接导入已解密的目录。
+          </p>
+        </div>
+        <div class="step">
+          <h3>编辑</h3>
+          <p>
+            选存档槽 → 改金钱（单槽或全部槽）→ 高级页可以按偏移写字节。每次修改自动重算校验和、重新加密游戏层。
+          </p>
+        </div>
+        <div class="step">
+          <h3>校验并导出</h3>
+          <p>
+            一键校验标题与块校验和，然后导出解密树或重新加密成 PS5 容器，交给 GarlicTransfer 上传回主机。
+          </p>
+        </div>
+      </div>
+      <div class="note" style="margin-top:28px">
+        <b>上传前记得：</b>关闭 GTA V 的 PS Plus 自动同步；PS5 不覆盖已有存档，回传前要先删除主机上的旧存档；传输时不要按 PS5 电源键。
+      </div>
+    </div>
+  </section>
+
+  <!-- features -->
+  <section class="alt" id="features">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">功能</div>
+        <h2>现在就能用的能力</h2>
+        <p>每一项都标了状态；没做的会明确写出来，不放点了没反应的按钮。</p>
+      </div>
+      <div class="grid c3">
+        <div class="card"><div class="ic">💰</div><h3>三名角色现金</h3><p>Franklin / Michael / Trevor 独立修改，单槽或一键写入所有存档槽，金额范围 0 – 2,147,483,647。</p></div>
+        <div class="card"><div class="ic">🗂️</div><h3>多存档槽</h3><p>自动识别 PS5 容器里的剧情存档，列出槽位与当前金额；改前改后都有记录。</p></div>
+        <div class="card"><div class="ic">🛟</div><h3>备份与恢复</h3><p>导入时保留未修改原件；每次恢复前自动再备份；随时一键恢复原版。</p></div>
+        <div class="card"><div class="ic">✅</div><h3>校验</h3><p>重算标题校验和与每个 CHKS 块，导出前全量检查，坏块会标出偏移。</p></div>
+        <div class="card"><div class="ic">🔐</div><h3>PS5 容器解密 / 加密</h3><p>调用 GarlicSaves 的 decrypt / encrypt 作业，按你的 PSN 账号重新加密。</p></div>
+        <div class="card"><div class="ic">🧩</div><h3>高级补丁</h3><p>十六进制查看、按字节搜索、按偏移写入；用于还没做成表单的字段。</p></div>
+      </div>
+
+      <div class="note warn" style="margin-top:24px">
+        <b>路线图：</b>弹药 / 武器、车辆 / 车库、衣柜、统计、100% 完成度、传送。需要真实存档做逐块映射，完成后会作为新标签页加入。
+        欢迎提供存档样本或游戏内数值作锚点。
+      </div>
+    </div>
+  </section>
+
+  <!-- safety -->
+  <section id="safety">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">安全与边界</div>
+        <h2>它做了什么，没做什么</h2>
+      </div>
+      <div class="grid c4">
+        <div class="card"><h3>只碰剧情</h3><p>GTA Online 的角色与资产在 Rockstar 服务器上，本地存档里没有，也不应该改。</p></div>
+        <div class="card"><h3>本机优先</h3><p>编辑、备份、校验全部在本地完成；页面只监听 127.0.0.1，其他设备访问不到。</p></div>
+        <div class="card"><h3>上传边界</h3><p>只有容器解密 / 加密时会调用 GarlicSaves，存档（含 PSN 账号 ID）会经过该服务。</p></div>
+        <div class="card"><h3>可回滚</h3><p>原件、每次备份、恢复前自动备份；改坏了用原版重传即可。</p></div>
+      </div>
+      <div class="note warn" style="margin-top:24px">
+        本工具与 Rockstar Games、Take-Two Interactive、Sony Interactive Entertainment 无关，未获其认可。
+        修改存档属于第三方工具行为，请自行评估账号与合规风险，仅用于个人剧情存档。
+      </div>
+    </div>
+  </section>
+
+  <!-- faq teaser -->
+  <section class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">常见问题</div>
+        <h2>先看这三条</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>需要越狱吗？主机上要装东西吗？</summary>
+          <p>不需要。PS5 用系统自带的“数据传输”把存档发给电脑，改完再用同样的方式传回；GarlicSaves 负责解密和重新加密。</p>
+        </details>
+        <details>
+          <summary>为什么回传前要先删除主机上的存档？</summary>
+          <p>PS5 不会覆盖已存在的存档；另外 PS Plus 自动同步可能把旧档放回来，所以测试期间要关掉 GTA V 的自动同步。</p>
+        </details>
+        <details>
+          <summary>能改线上模式吗？</summary>
+          <p>不能。GTA Online 的进度在服务器端，本地存档里没有对应数据。本工具只针对剧情模式。</p>
+        </details>
+      </div>
+      <p style="margin-top:20px"><a href="faq.html">查看全部常见问题 →</a></p>
+    </div>
+  </section>
+
+  <!-- cta -->
+  <section>
+    <div class="container">
+      <div class="band">
+        <div>
+          <h2>准备好改第一份存档了吗？</h2>
+          <p>下载后按使用指南走一遍：取档 → 导入 → 只改一项 → 校验 → 回传验证。</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="download.html">下载 v1.0.0</a>
+          <a class="btn ghost" href="guide.html">使用指南</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:14px">
+          <span class="logo">SW</span>
+          <span><b>GTA V SAVE WORKSHOP</b><small>PS5 剧情存档工坊</small></span>
+        </a>
+        <p class="muted small" style="max-width:320px">本机运行的 GTA V（PS5）剧情存档编辑器。免费、无需越狱、不碰线上模式。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="features.html">功能</a>
+        <a href="download.html">下载</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="guide.html">使用指南</a>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="guide.html#troubleshooting">错误排查</a>
+        <a href="guide.html#ps5">PS5 取档</a>
+      </div>
+      <div>
+        <h4>相关</h4>
+        <a href="https://github.com/earthonion/GarlicTransfer" rel="noopener">GarlicTransfer</a>
+        <a href="https://garlicsaves.com" rel="noopener">GarlicSaves</a>
+        <a href="https://savegarage.dev/zh-cn" rel="noopener">Save Garage（GTA VI）</a>
+      </div>
+    </div>
+    <div class="legal">
+      © <span id="year">2026</span> GTA V 存档工坊。本工具为粉丝制作，与 Rockstar Games、Take-Two Interactive、Sony Interactive Entertainment 无关，未获其认可。
+      GTA V 相关商标与美术版权归其各自所有者。仅用于个人剧情存档的离线修改，风险自负。
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

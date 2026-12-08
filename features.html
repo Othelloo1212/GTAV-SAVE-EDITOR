@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功能 · GTA V 存档工坊</title>
+<meta name="description" content="GTA V 存档工坊功能清单：金钱、多存档槽、备份恢复、校验、PS5 容器解密加密、高级补丁，以及尚未支持的字段。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="logo">SW</span>
+      <span><b>GTA V SAVE WORKSHOP</b><small>PS5 剧情存档工坊</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="guide.html">使用指南</a>
+      <a href="faq.html">常见问题</a>
+      <a href="changelog.html">更新</a>
+    </nav>
+    <a class="btn primary small" href="download.html">下载</a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <div class="kicker">功能</div>
+      <h1>能改什么，不能改什么</h1>
+      <p>所有能力都列在下面，包括还没做的。改存档最怕“看起来能点、其实写坏”，所以这里按真实状态标注。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>功能状态</h2>
+        <p>测试基线：PS5 零售版 GTA V（PPSA03420），系统软件 14.x，GarlicSaves 解密 / 加密链路。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:210px">能力</th><th style="width:110px">状态</th><th>说明</th></tr>
+          <tr><td>三步工作流</td><td><span class="badge ok">可用</span></td><td>导入 → 编辑 → 校验 / 导出，页面只监听 127.0.0.1</td></tr>
+          <tr><td>金钱（三角色）</td><td><span class="badge ok">可用</span></td><td>Franklin / Michael / Trevor 独立修改，0 – 2,147,483,647</td></tr>
+          <tr><td>多存档槽</td><td><span class="badge ok">可用</span></td><td>识别容器内全部剧情槽；支持一键写入所有槽</td></tr>
+          <tr><td>备份 / 恢复 / 原版</td><td><span class="badge ok">可用</span></td><td>导入时保留原件，恢复前自动再备份</td></tr>
+          <tr><td>校验</td><td><span class="badge ok">可用</span></td><td>标题校验和 + 每个 CHKS 块，坏块带偏移</td></tr>
+          <tr><td>PS5 容器解密 / 加密</td><td><span class="badge ok">可用</span></td><td>GarlicSaves decrypt / encrypt，按 PSN 账号重签</td></tr>
+          <tr><td>高级补丁</td><td><span class="badge ok">可用</span></td><td>十六进制查看、按字节搜索、按偏移写入</td></tr>
+          <tr><td>PS / PC 布局互转</td><td><span class="badge ok">可用</span></td><td>0x114 与 0x108 布局转换，用于 PC 存档与主机存档互换</td></tr>
+          <tr><td>弹药 / 武器</td><td><span class="badge no">未支持</span></td><td>需要按武器块逆向，暂只能用高级补丁手改已知偏移</td></tr>
+          <tr><td>车辆 / 车库</td><td><span class="badge no">未支持</span></td><td>同上；GTA VI 版的车库编辑器无法直接移植</td></tr>
+          <tr><td>衣柜 / 外观</td><td><span class="badge no">未支持</span></td><td>同上</td></tr>
+          <tr><td>统计 / 100% 完成度</td><td><span class="badge no">未支持</span></td><td>同上</td></tr>
+          <tr><td>传送 / 坐标</td><td><span class="badge no">未支持</span></td><td>同上</td></tr>
+          <tr><td>自动更新 / 多语言</td><td><span class="badge no">未支持</span></td><td>当前为中文单语言、手动更新</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">原理</div>
+        <h2>为什么金钱能做，其它字段要等</h2>
+        <p>GTA V 的存档是“五层”结构，前四层与游戏无关，第五层才是游戏数据。</p>
+      </div>
+      <div class="grid c2" style="align-items:center">
+        <div>
+          <ol style="color:#c3ccdf;line-height:1.9;padding-left:20px">
+            <li><b>传输</b>：PS5 系统自带的数据传输，不需要越狱。</li>
+            <li><b>容器</b>：PS5 存档镜像用你的 PSN 账号密钥封装，GarlicSaves 负责解开 / 重签。</li>
+            <li><b>游戏层加密</b>：AES-256-ECB + JOOAT 块校验，固定密钥，开源工具已公开。</li>
+            <li><b>游戏数据</b>：角色、车辆、武器、统计各自是数据块。</li>
+            <li><b>字段映射</b>：每个可编辑项都要知道它在哪个块、什么偏移、什么范围——这一步只能逐块逆向。</li>
+          </ol>
+          <p class="muted small" style="margin-top:14px">
+            金钱有公开且稳定的锚点（角色 4 字节标记 + 4 字节大端金额），所以可以安全地做成表单；
+            其它字段没有这样的锚点，需要真实存档逐一对照。
+          </p>
+        </div>
+        <div class="shot" style="transform:none">
+          <div class="bar"><i></i><i></i><i></i><span>分层改造示意</span></div>
+          <img src="assets/img/pipeline.png" alt="Save Garage 运行逻辑与 GTA V 分层改造示意图">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">兼容性</div>
+        <h2>哪些存档能用</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:220px">来源</th><th style="width:110px">状态</th><th>说明</th></tr>
+          <tr><td>PS5 容器（GarlicTransfer 下载）</td><td><span class="badge ok">已验证</span></td><td>PPSA03420，剧情存档槽 SGTA5000x</td></tr>
+          <tr><td>PS4 布局存档</td><td><span class="badge ok">支持</span></td><td>0x114 + PS 密钥；与 PS5 游戏层相同</td></tr>
+          <tr><td>PC Enhanced 存档</td><td><span class="badge ok">已验证</span></td><td>0x108 + PC 密钥；可读取 / 修改 / 双向转换</td></tr>
+          <tr><td>PC Legacy 存档</td><td><span class="badge part">理论支持</span></td><td>格式同 0x108 布局，未逐版本测试</td></tr>
+          <tr><td>GTA Online 数据</td><td><span class="badge no">不支持</span></td><td>在服务器端，本地没有可编辑数据</td></tr>
+        </table>
+      </div>
+      <div class="note warn" style="margin-top:22px">
+        游戏更新可能改变存档版本或校验方式。升级游戏后第一次改档，请只改一项并先备份。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="band">
+        <div>
+          <h2>想先试一下？</h2>
+          <p>下载后按指南走一遍最小验证：只改 Franklin 的现金，确认能读档。</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="download.html">下载</a>
+          <a class="btn ghost" href="guide.html">使用指南</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:14px">
+          <span class="logo">SW</span>
+          <span><b>GTA V SAVE WORKSHOP</b><small>PS5 剧情存档工坊</small></span>
+        </a>
+        <p class="muted small" style="max-width:320px">本机运行的 GTA V（PS5）剧情存档编辑器。免费、无需越狱、不碰线上模式。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="features.html">功能</a>
+        <a href="download.html">下载</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="guide.html">使用指南</a>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="guide.html#troubleshooting">错误排查</a>
+        <a href="guide.html#ps5">PS5 取档</a>
+      </div>
+      <div>
+        <h4>相关</h4>
+        <a href="https://github.com/earthonion/GarlicTransfer" rel="noopener">GarlicTransfer</a>
+        <a href="https://garlicsaves.com" rel="noopener">GarlicSaves</a>
+        <a href="https://savegarage.dev/zh-cn" rel="noopener">Save Garage（GTA VI）</a>
+      </div>
+    </div>
+    <div class="legal">
+      © <span id="year">2026</span> GTA V 存档工坊。本工具为粉丝制作，与 Rockstar Games、Take-Two Interactive、Sony Interactive Entertainment 无关，未获其认可。
+      GTA V 相关商标与美术版权归其各自所有者。仅用于个人剧情存档的离线修改，风险自负。
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
